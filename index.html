@@ -53,7 +53,23 @@
         <div class="project-grid">
           <a class="project-card" href="#pit-stop-analysis" data-view="pit-stop-analysis"><div class="card-top"><span class="tag">Exploratory analysis</span><span class="card-number">01</span></div><div class="visual"><svg class="mini-line" viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M0 53 C22 48 31 21 54 34 S91 54 111 39 S145 8 168 27 S203 51 222 31 S259 16 278 21 S292 32 300 12"/><circle cx="54" cy="34" r="3"/><circle cx="168" cy="27" r="3"/><circle cx="278" cy="21" r="3"/></svg></div><h3>Formula 1 pit stop analysis</h3><p>Comparing driver stop times and uncertainty to separate patterns from noise.</p><div class="card-foot"><span>R · Statistics</span><span class="arrow">↗</span></div></a>
           <a class="project-card" href="#health-cost-model" data-view="health-cost-model"><div class="card-top"><span class="tag">Predictive modeling</span><span class="card-number">02</span></div><div class="visual" style="align-items:end"><div class="bar" style="height:32%"></div><div class="bar" style="height:45%"></div><div class="bar" style="height:40%"></div><div class="bar" style="height:72%"></div><div class="bar" style="height:56%"></div><div class="bar" style="height:86%"></div><div class="bar" style="height:64%"></div><div class="bar" style="height:95%"></div><div class="bar" style="height:73%"></div></div><h3>Health cost modeling</h3><p>Exploring how individual characteristics relate to medical insurance charges.</p><div class="card-foot"><span>Regression · R</span><span class="arrow">↗</span></div></a>
-          <a class="project-card" href="#cooling-the-cloud" data-view="cooling-the-cloud"><div class="card-top"><span class="tag">Energy analytics</span><span class="card-number">03</span></div><div class="visual heatmap"><div class="heat-grid"></div></div><h3>Cooling the Cloud</h3><p>A pilot analysis connecting data center efficiency with regional conditions.</p><div class="card-foot"><span>Quarto · Validation</span><span class="arrow">↗</span></div></a>
+          <article class="project-card">
+            <div class="card-top">
+              <span class="tag">Quarto project</span>
+              <span class="card-number">05</span>
+            </div>
+            <div class="visual heatmap">
+              <div class="heat-grid"></div>
+            </div>
+            <h3>Cooling the Cloud</h3>
+            <p>Analyzing data center cooling options and their effects on energy costs.</p>
+            <div class="card-foot">
+              <span>Thermal analysis · Quarto</span>
+              <a class="button button-primary" href="project5.html" target="_blank" rel="noopener">
+                View project <span class="arrow">↗</span>
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -73,29 +89,7 @@
 
     <section class="view" id="view-health-cost-model" data-page="health-cost-model"><div class="wrap project-detail"><a class="back-link" href="#home" data-view="home">← Back to home</a><div class="detail-layout"><div><div class="eyebrow">Selected project · 02</div><h1>Health cost<br>modeling</h1><p class="detail-lede">Using regression to examine how personal and lifestyle characteristics are associated with medical insurance charges.</p><div class="detail-meta"><span><b>Focus</b> Applied statistics</span><span><b>Tools</b> R · ggplot2</span><span><b>Methods</b> Multiple regression · inference</span></div><div class="detail-copy"><h2>The question</h2><p>Which measured characteristics in an insurance dataset are most strongly associated with individual medical charges?</p><h2>Approach</h2><p>Explore the data, fit and interpret a multiple linear regression model, and evaluate predictors for both statistical and practical importance. Consider model limitations and the difference between association and causation.</p><h2>What I learned</h2><p>A statistically significant coefficient does not automatically imply a large real-world effect. Because the data are observational and come from one insurance plan, the results alone cannot establish causation or represent every American.</p></div></div><aside class="detail-art"><div class="kicker">Illustrative view / model signals</div><div class="visual" style="align-items:end"><div class="bar" style="height:32%"></div><div class="bar" style="height:45%"></div><div class="bar" style="height:40%"></div><div class="bar" style="height:72%"></div><div class="bar" style="height:56%"></div><div class="bar" style="height:86%"></div><div class="bar" style="height:64%"></div><div class="bar" style="height:95%"></div><div class="bar" style="height:73%"></div></div><p style="font:10px var(--mono);color:var(--soft);margin:0">Illustrative bars · not coefficient estimates</p><div class="metric-row"><div class="metric"><b>lm()</b><span>model class</span></div><div class="metric"><b>3+</b><span>predictors</span></div><div class="metric"><b>R</b><span>analysis</span></div></div></aside></div></div></section>
 
-    <article class="project-card">
-  <div class="card-top">
-    <span class="tag">Quarto project</span>
-    <span class="card-number">05</span>
-  </div>
-
-  <div class="visual heatmap">
-    <div class="heat-grid"></div>
-  </div>
-
-  <h3>Cooling the Cloud</h3>
-  <p>Analyzing data center cooling options and their effects on energy costs.</p>
-
-  <div class="card-foot">
-    <span>Thermal analysis · Quarto</span>
-    <a class="button button-primary"
-       href="project5.html"
-       target="_blank"
-       rel="noopener">
-      View project <span class="arrow">↗</span>
-    </a>
-  </div>
-</article>
+    <section class="view" id="view-cooling-the-cloud" data-page="cooling-the-cloud"><div class="wrap project-detail"><a class="back-link" href="#home" data-view="home">← Back to home</a><div class="detail-layout"><div><div class="eyebrow">Selected project · 03</div><h1>Cooling<br>the Cloud</h1><p class="detail-lede">A pilot results story and regional validation plan for data center power usage effectiveness.</p><div class="detail-meta"><span><b>Focus</b> Energy efficiency</span><span><b>Tools</b> Quarto · R</span><span><b>Methods</b> Pilot analysis · validation</span></div><div class="detail-copy"><h2>The question</h2><p>How can a pilot study assess cooling efficiency, and what evidence is needed before the findings can be applied across regions?</p><h2>Approach</h2><p>Frame the pilot results with a clear comparison, communicate power usage effectiveness (PUE) in context, and outline a regional validation plan that recognizes differences in climate and operating conditions.</p><h2>What I learned</h2><p>A useful analysis includes a plan for what comes next. Regional validation makes assumptions visible and helps determine whether a pilot result holds under different conditions.</p></div></div><aside class="detail-art"><div class="kicker">Illustrative view / pilot signals</div><div class="visual heatmap"><div class="heat-grid"></div></div><p style="font:10px var(--mono);color:var(--soft);margin:0">Conceptual efficiency map · illustrative only</p><div class="metric-row"><div class="metric"><b>PUE</b><span>efficiency</span></div><div class="metric"><b>Pilot</b><span>study scale</span></div><div class="metric"><b>Quarto</b><span>reporting</span></div></div></aside></div></div></section>
   </main>
 
   <footer class="contact" id="contact"><div class="wrap"><div class="contact-inner"><div><div class="kicker">Have a good question?</div><div class="contact-note" style="margin-top:5px">Let’s talk data, ideas, or opportunities.</div></div><div class="socials"><a href="https://www.linkedin.com/in/your-linkedin-handle" target="_blank" rel="noreferrer"><span class="social-icon">in</span> LinkedIn ↗</a><a href="https://github.com/your-github-handle" target="_blank" rel="noreferrer"><span class="social-icon">⌘</span> GitHub ↗</a></div></div><div class="copyright">© <span id="year"></span> SAM EVANS · BUILT WITH CURIOSITY</div></div></footer>
