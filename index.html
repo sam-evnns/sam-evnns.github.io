@@ -55,23 +55,19 @@
         <div class="project-grid">
           <a class="project-card" href="#pit-stop-analysis" data-view="pit-stop-analysis"><div class="card-top"><span class="tag">Exploratory analysis</span><span class="card-number">01</span></div><div class="visual"><svg class="mini-line" viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M0 53 C22 48 31 21 54 34 S91 54 111 39 S145 8 168 27 S203 51 222 31 S259 16 278 21 S292 32 300 12"/><circle cx="54" cy="34" r="3"/><circle cx="168" cy="27" r="3"/><circle cx="278" cy="21" r="3"/></svg></div><h3>Formula 1 pit stop analysis</h3><p>Comparing driver stop times and uncertainty to separate patterns from noise.</p><div class="card-foot"><span>R · Statistics</span><span class="arrow">↗</span></div></a>
           <a class="project-card" href="#health-cost-model" data-view="health-cost-model"><div class="card-top"><span class="tag">Predictive modeling</span><span class="card-number">02</span></div><div class="visual" style="align-items:end"><div class="bar" style="height:32%"></div><div class="bar" style="height:45%"></div><div class="bar" style="height:40%"></div><div class="bar" style="height:72%"></div><div class="bar" style="height:56%"></div><div class="bar" style="height:86%"></div><div class="bar" style="height:64%"></div><div class="bar" style="height:95%"></div><div class="bar" style="height:73%"></div></div><h3>Health cost modeling</h3><p>Exploring how individual characteristics relate to medical insurance charges.</p><div class="card-foot"><span>Regression · R</span><span class="arrow">↗</span></div></a>
-          <article class="project-card">
+          <a class="project-card" href="#cooling-the-cloud" data-view="cooling-the-cloud">
             <div class="card-top">
               <span class="tag">Quarto project</span>
               <span class="card-number">05</span>
             </div>
-            <div class="visual heatmap">
-              <div class="heat-grid"></div>
-            </div>
+            <div class="visual heatmap"><div class="heat-grid"></div></div>
             <h3>Cooling the Cloud</h3>
             <p>Analyzing data center cooling options and their effects on energy costs.</p>
             <div class="card-foot">
               <span>Thermal analysis · Quarto</span>
-              <a class="button button-primary" href="#cooling-the-cloud" data-view="cooling-the-cloud">
-                View project <span class="arrow">↗</span>
-              </a>
+              <span class="card-number">View project ↗</span>
             </div>
-          </article>
+          </a>
           <a class="project-card" href="#project-6" data-view="project-6">
             <div class="card-top">
               <span class="tag">Data story</span>
@@ -177,7 +173,7 @@
       </div>
     </section>
 
-    <section class="view" id="view-cooling-the-cloud" data-page="cooling-the-cloud"><div class="wrap project-detail"><a class="back-link" href="#home" data-view="home">← Back to home</a><div class="detail-layout"><div><div class="eyebrow">Selected project · 03</div><h1>Cooling<br>the Cloud</h1><p class="detail-lede">A pilot results story and regional validation plan for data center power usage effectiveness.</p>
+    <section class="view" id="view-cooling-the-cloud" data-page="cooling-the-cloud"><div class="wrap project-detail"><a class="back-link" href="#home" data-view="home">← Back to home</a><div class="detail-layout"><div><div class="eyebrow">Selected project · 05</div><h1>Cooling<br>the Cloud</h1><p class="detail-lede">A pilot results story and regional validation plan for data center power usage effectiveness.</p>
           <div class="hero-actions"><a class="button button-primary" href="#project5-report">View embedded report <span class="arrow">↓</span></a></div><div class="detail-meta"><span><b>Focus</b> Energy efficiency</span><span><b>Tools</b> Quarto · R</span><span><b>Methods</b> Pilot analysis · validation</span></div><div class="detail-copy"><h2>The question</h2><p>How can a pilot study assess cooling efficiency, and what evidence is needed before the findings can be applied across regions?</p><h2>Approach</h2><p>Frame the pilot results with a clear comparison, communicate power usage effectiveness (PUE) in context, and outline a regional validation plan that recognizes differences in climate and operating conditions.</p><h2>What I learned</h2><p>A useful analysis includes a plan for what comes next. Regional validation makes assumptions visible and helps determine whether a pilot result holds under different conditions.</p></div></div><aside class="detail-art"><div class="kicker">Illustrative view / pilot signals</div><div class="visual heatmap"><div class="heat-grid"></div></div><p style="font:10px var(--mono);color:var(--soft);margin:0">Conceptual efficiency map · illustrative only</p><div class="metric-row"><div class="metric"><b>PUE</b><span>efficiency</span></div><div class="metric"><b>Pilot</b><span>study scale</span></div><div class="metric"><b>Quarto</b><span>reporting</span></div></div></aside></div>
       <div class="embedded-report" id="project5-report">
         <div class="section-head">
@@ -205,6 +201,33 @@
     document.addEventListener('click',e=>{if(!projectsNav.contains(e.target)){projectsNav.classList.remove('open');projectTrigger.setAttribute('aria-expanded','false')}});
     window.addEventListener('popstate',()=>showView(location.hash.slice(1)||'home',false));
     window.addEventListener('load',()=>{const name=location.hash.slice(1);if(name&&document.querySelector(`[data-page="${name}"]`))showView(name,false)});
+    // Apply one shared theme to both embedded Quarto reports.
+    function applyReportTheme(frame){
+      const apply=()=>{
+        try{
+          const doc=frame.contentDocument;
+          if(!doc||!doc.head||doc.getElementById('portfolio-report-theme'))return;
+          const style=doc.createElement('style');
+          style.id='portfolio-report-theme';
+          style.textContent=`
+            html,body{background:#101311!important;color:#edf0e9!important;color-scheme:dark}
+            body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+            main.content,.quarto-container{max-width:1040px;margin-left:auto!important;margin-right:auto!important}
+            h1,h2,h3,h4,h5,h6,.title{color:#edf0e9!important}
+            p,li,td,th,dd,dt{color:#cbd3c9!important}
+            a{color:#c3ee78!important}
+            pre,.sourceCode,pre code{background:#171b18!important;color:#e2eddb!important;border-color:#2d352f!important}
+            table,thead,tbody,tr,th,td,.table{background:#171b18!important;color:#cbd3c9!important;border-color:#2d352f!important}
+            blockquote{border-left-color:#c3ee78!important;color:#a1aaa1!important}
+            .callout{background:#171b18!important;color:#cbd3c9!important;border-color:#2d352f!important}
+          `;
+          doc.head.appendChild(style);
+        }catch(error){/* Leave the original report readable if its document cannot be styled. */}
+      };
+      frame.addEventListener('load',apply);
+      if(frame.contentDocument&&frame.contentDocument.readyState==='complete')apply();
+    }
+    document.querySelectorAll('.report-frame').forEach(applyReportTheme);
     document.getElementById('year').textContent=new Date().getFullYear();
   </script>
 </body>
